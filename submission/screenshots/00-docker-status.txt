@@ -1,0 +1,8 @@
+﻿NAME                   IMAGE                                          COMMAND                  SERVICE          CREATED        STATUS                       PORTS
+day23-alertmanager     prom/alertmanager:v0.27.0                      "/bin/alertmanager -ΓÇª"   alertmanager     14 hours ago   Up 11 minutes                127.0.0.1:9093->9093/tcp
+day23-app              day23-track2-observability-lab-app             "uvicorn main:app --ΓÇª"   app              14 hours ago   Up 13 minutes (healthy)      127.0.0.1:8000->8000/tcp
+day23-grafana          grafana/grafana:11.3.0                         "/run.sh"                grafana          14 hours ago   Up About an hour             127.0.0.1:3000->3000/tcp
+day23-jaeger           jaegertracing/all-in-one:1.62.0                "/go/bin/all-in-one-ΓÇª"   jaeger           14 hours ago   Up About an hour             127.0.0.1:14250->14250/tcp, 127.0.0.1:16686->16686/tcp
+day23-loki             grafana/loki:3.3.0                             "/usr/bin/loki -confΓÇª"   loki             14 hours ago   Up 11 minutes                127.0.0.1:3100->3100/tcp
+day23-otel-collector   otel/opentelemetry-collector-contrib:0.114.0   "/otelcol-contrib --ΓÇª"   otel-collector   14 hours ago   Up About an hour             127.0.0.1:4317-4318->4317-4318/tcp, 127.0.0.1:8888->8888/tcp
+day23-prometheus       prom/prometheus:v2.55.0                        "/bin/prometheus --cΓÇª"   prometheus       14 hours ago   Up About an hour (healthy)   127.0.0.1:9090->9090/tcp

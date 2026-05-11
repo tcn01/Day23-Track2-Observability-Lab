@@ -1,0 +1,53 @@
+﻿[
+    {
+        "id": 2,
+        "uid": "day23-ai-overview",
+        "title": "AI Service Overview (Day 23)",
+        "uri": "db/ai-service-overview-day-23",
+        "url": "/d/day23-ai-overview/ai-service-overview-day-23",
+        "slug": "",
+        "type": "dash-db",
+        "tags": [],
+        "isStarred": false,
+        "folderId": 1,
+        "folderUid": "bflp7ssu46ltsf",
+        "folderTitle": "AICB Day 23",
+        "folderUrl": "/dashboards/f/bflp7ssu46ltsf/AICB Day 23",
+        "sortMeta": 0,
+        "isDeleted": false
+    },
+    {
+        "id": 3,
+        "uid": "day23-cost-tokens",
+        "title": "Cost & Tokens (Day 23)",
+        "uri": "db/cost-and-tokens-day-23",
+        "url": "/d/day23-cost-tokens/cost-and-tokens-day-23",
+        "slug": "",
+        "type": "dash-db",
+        "tags": [],
+        "isStarred": false,
+        "folderId": 1,
+        "folderUid": "bflp7ssu46ltsf",
+        "folderTitle": "AICB Day 23",
+        "folderUrl": "/dashboards/f/bflp7ssu46ltsf/AICB Day 23",
+        "sortMeta": 0,
+        "isDeleted": false
+    },
+    {
+        "id": 4,
+        "uid": "day23-slo",
+        "title": "SLO Burn Rate (Day 23)",
+        "uri": "db/slo-burn-rate-day-23",
+        "url": "/d/day23-slo/slo-burn-rate-day-23",
+        "slug": "",
+        "type": "dash-db",
+        "tags": [],
+        "isStarred": false,
+        "folderId": 1,
+        "folderUid": "bflp7ssu46ltsf",
+        "folderTitle": "AICB Day 23",
+        "folderUrl": "/dashboards/f/bflp7ssu46ltsf/AICB Day 23",
+        "sortMeta": 0,
+        "isDeleted": false
+    }
+]

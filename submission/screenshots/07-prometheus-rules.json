@@ -1,0 +1,162 @@
+﻿{
+    "status": "success",
+    "data": {
+        "groups": [
+            {
+                "name": "ai-quality",
+                "file": "/etc/prometheus/rules/ai-quality.yml",
+                "rules": [
+                    {
+                        "state": "inactive",
+                        "name": "HighInferenceLatency",
+                        "query": "histogram_quantile(0.99, sum by (le, model) (rate(inference_latency_seconds_bucket[5m]))) > 2",
+                        "duration": 300,
+                        "keepFiringFor": 0,
+                        "labels": {
+                            "service": "inference-api",
+                            "severity": "warning"
+                        },
+                        "annotations": {
+                            "description": "P99 latency has been > 2s for 5 minutes.",
+                            "runbook_url": "https://wiki.example/runbooks/high-inference-latency",
+                            "summary": "P99 latency > 2s on {{ $labels.model }}"
+                        },
+                        "alerts": [],
+                        "health": "ok",
+                        "evaluationTime": 0.000894163,
+                        "lastEvaluation": "2026-05-11T16:38:52.229989598Z",
+                        "type": "alerting"
+                    },
+                    {
+                        "state": "inactive",
+                        "name": "ServiceDown",
+                        "query": "up{job=\"inference-api\"} == 0",
+                        "duration": 60,
+                        "keepFiringFor": 0,
+                        "labels": {
+                            "service": "inference-api",
+                            "severity": "critical"
+                        },
+                        "annotations": {
+                            "description": "Prometheus has been unable to scrape inference-api for 1 minute.",
+                            "summary": "inference-api is down"
+                        },
+                        "alerts": [],
+                        "health": "ok",
+                        "evaluationTime": 0.000307732,
+                        "lastEvaluation": "2026-05-11T16:38:52.230892558Z",
+                        "type": "alerting"
+                    },
+                    {
+                        "state": "inactive",
+                        "name": "InferenceQualityDrop",
+                        "query": "avg by (model) (inference_quality_score) < 0.7",
+                        "duration": 600,
+                        "keepFiringFor": 0,
+                        "labels": {
+                            "service": "inference-api",
+                            "severity": "warning"
+                        },
+                        "annotations": {
+                            "description": "Sustained drop in production eval score ??? investigate drift or model regression.",
+                            "summary": "Eval-as-metric quality < 0.7 on {{ $labels.model }}"
+                        },
+                        "alerts": [],
+                        "health": "ok",
+                        "evaluationTime": 0.000220773,
+                        "lastEvaluation": "2026-05-11T16:38:52.231206666Z",
+                        "type": "alerting"
+                    }
+                ],
+                "interval": 30,
+                "limit": 0,
+                "evaluationTime": 0.001549027,
+                "lastEvaluation": "2026-05-11T16:38:52.229881305Z"
+            },
+            {
+                "name": "slo-burn-rate",
+                "file": "/etc/prometheus/rules/slo-burn-rate.yml",
+                "rules": [
+                    {
+                        "name": "inference:fail_ratio:rate5m",
+                        "query": "sum(rate(inference_requests_total{status=\"error\"}[5m])) / sum(rate(inference_requests_total[5m]))",
+                        "health": "ok",
+                        "evaluationTime": 0.000742794,
+                        "lastEvaluation": "2026-05-11T16:38:48.895039447Z",
+                        "type": "recording"
+                    },
+                    {
+                        "name": "inference:fail_ratio:rate30m",
+                        "query": "sum(rate(inference_requests_total{status=\"error\"}[30m])) / sum(rate(inference_requests_total[30m]))",
+                        "health": "ok",
+                        "evaluationTime": 0.000479955,
+                        "lastEvaluation": "2026-05-11T16:38:48.895790684Z",
+                        "type": "recording"
+                    },
+                    {
+                        "name": "inference:fail_ratio:rate1h",
+                        "query": "sum(rate(inference_requests_total{status=\"error\"}[1h])) / sum(rate(inference_requests_total[1h]))",
+                        "health": "ok",
+                        "evaluationTime": 0.000433248,
+                        "lastEvaluation": "2026-05-11T16:38:48.896284451Z",
+                        "type": "recording"
+                    },
+                    {
+                        "name": "inference:fail_ratio:rate6h",
+                        "query": "sum(rate(inference_requests_total{status=\"error\"}[6h])) / sum(rate(inference_requests_total[6h]))",
+                        "health": "ok",
+                        "evaluationTime": 0.000515574,
+                        "lastEvaluation": "2026-05-11T16:38:48.896724154Z",
+                        "type": "recording"
+                    },
+                    {
+                        "state": "inactive",
+                        "name": "SLOFastBurn",
+                        "query": "inference:fail_ratio:rate5m > (14.4 * 0.005) and inference:fail_ratio:rate1h > (14.4 * 0.005)",
+                        "duration": 120,
+                        "keepFiringFor": 0,
+                        "labels": {
+                            "service": "inference-api",
+                            "severity": "critical"
+                        },
+                        "annotations": {
+                            "description": "5m and 1h burn rates both exceed 14.4??. At this pace the 30-day error budget is gone in ~2 days.",
+                            "runbook_url": "https://wiki.example/runbooks/slo-fast-burn",
+                            "summary": "SLO fast burn: error budget consumed > 14.4?? normal"
+                        },
+                        "alerts": [],
+                        "health": "ok",
+                        "evaluationTime": 0.001402368,
+                        "lastEvaluation": "2026-05-11T16:38:48.897248849Z",
+                        "type": "alerting"
+                    },
+                    {
+                        "state": "inactive",
+                        "name": "SLOSlowBurn",
+                        "query": "inference:fail_ratio:rate30m > (6 * 0.005) and inference:fail_ratio:rate6h > (6 * 0.005)",
+                        "duration": 900,
+                        "keepFiringFor": 0,
+                        "labels": {
+                            "service": "inference-api",
+                            "severity": "warning"
+                        },
+                        "annotations": {
+                            "description": "30m and 6h burn rates both exceed 6??. Investigate before it escalates.",
+                            "runbook_url": "https://wiki.example/runbooks/slo-slow-burn",
+                            "summary": "SLO slow burn: error budget consumed > 6?? normal"
+                        },
+                        "alerts": [],
+                        "health": "ok",
+                        "evaluationTime": 0.000742342,
+                        "lastEvaluation": "2026-05-11T16:38:48.898668595Z",
+                        "type": "alerting"
+                    }
+                ],
+                "interval": 30,
+                "limit": 0,
+                "evaluationTime": 0.005373359,
+                "lastEvaluation": "2026-05-11T16:38:48.894045168Z"
+            }
+        ]
+    }
+}
